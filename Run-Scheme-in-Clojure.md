@@ -14,7 +14,7 @@ Eval-apply cycle is the core of every programming language:
 
 For example, in order to eval expression `(+ 1 2)` in global env, the evaluator will call `add` with arguments `1` and `2`, which in turns to eval symbol `+`, `1` and `2` in another env (called [closure][]); Now every expression is self-evaled, so `3` is returned as last value.
 
-### Demo
+## Demo
 
 ```
 > 1
