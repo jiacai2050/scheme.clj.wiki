@@ -6,4 +6,11 @@ In case of you not having read the wonderful book [SICP](http://mitpress.mit.edu
 
 ![eval-apply cycle](https://camo.githubusercontent.com/1641c36493f8543fcb60fa2c082f52abd5068f5c/68747470733a2f2f696d672e616c6963646e2e636f6d2f696d6765787472612f69332f3538313136363636342f5442324a68342e6b705858585862375858585858585858585858585f21213538313136363636342e706e67)
 
-Eval-apply cycle is the core of every programming language,
+Eval-apply cycle is the core of every programming language:
+
+>  Expressions to be evaluated in environments are reduced to procedures to be applied to arguments, which in turn are reduced to new expressions to be evaluated in new environments, and so on, until we get down to symbols, whose values are looked up in the environment, and to primitive procedures, which are applied directly.
+
+For example, in order to eval expression `(+ 1 2)` in global env, the evaluator will call `add` with arguments `1` and `2`, which in turns to eval symbol `+`, `1` and `2` in another env (called [closure][]); Now every expression is self-evaled, so `3` is returned as last value.
+
+
+[closure]: https://en.wikipedia.org/wiki/Closure_(computer_programming)
