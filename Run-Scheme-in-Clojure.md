@@ -14,5 +14,38 @@ Eval-apply cycle is the core of every programming language:
 
 For example, in order to eval expression `(+ 1 2)` in global env, the evaluator will call `add` with arguments `1` and `2`, which in turns to eval symbol `+`, `1` and `2` in another env (called [closure][]); Now every expression is self-evaled, so `3` is returned as last value.
 
+### Demo
+
+```
+> 1
+1
+> "hello scheme.clj"
+hello scheme.clj
+> (+ 1 2)
+3
+> ((lambda (x y) (+ y x)) 1 2)
+3
+> (if (> 3 2) 3 2)
+3
+> (cons 1 2)
+#scheme.env.pair{:x 1, :y 2}
+> (list 1 2)
+(1 2)
+> (car (list 1 2))
+1
+> (cdr (list 1 2))
+(2)
+> (if (> 3 2) 3 2)
+3
+> (define (my-add x y) (+ y x))
+nil
+> (my-add 1 2)
+3
+> (let ((x 1) (y 2))  (my-add x y))
+3
+> (((lambda (x y) (+ x y)) 1) 2)   ;; currying
+3
+> exit
+```
 
 [closure]: https://en.wikipedia.org/wiki/Closure_(computer_programming)
